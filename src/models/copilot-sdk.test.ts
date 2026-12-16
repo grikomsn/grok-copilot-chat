@@ -8,7 +8,7 @@ const SDK_EFFORTS = new Set(["none", "minimal", "low", "medium", "high", "xhigh"
 
 test("Copilot SDK BYOK discovers Grok efforts independently of other controls", () => {
   const cases = [
-    ["grok-4.3", ["none", "low", "medium", "high"]],
+    ["grok-4.3", ["none", "low", "medium", "high", "xhigh"]],
     ["grok-4.7", ["low", "medium", "high", "xhigh"]],
     ["grok-4.20-multi-agent", ["low", "medium", "high", "xhigh"]],
   ] as const;

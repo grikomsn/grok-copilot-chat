@@ -27,6 +27,7 @@ test("uses official rates for xAI aliases missing from models.dev", () => {
   assert.deepEqual(grokModelCost("grok-4.20-0309-reasoning"), { input: 1.25, cacheRead: 0.2, output: 2.5 });
   assert.deepEqual(grokModelCost("grok-4.20-0309-non-reasoning"), { input: 1.25, cacheRead: 0.2, output: 2.5 });
   assert.deepEqual(grokModelCost("grok-4.20-multi-agent-0309"), { input: 1.25, cacheRead: 0.2, output: 2.5 });
+  assert.equal(grokModelCost("grok-build-0.1"), undefined);
   assert.equal(grokModelCost("future-model"), undefined);
 });
 

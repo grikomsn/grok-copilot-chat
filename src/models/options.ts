@@ -7,19 +7,14 @@ export interface ModelEffortSpec {
   defaultEffort: ReasoningEffort;
 }
 
-const STANDARD_REASONING: ModelEffortSpec = {
-  efforts: ["low", "medium", "high"],
-  defaultEffort: "high",
-};
-
 const FRONTIER_REASONING: ModelEffortSpec = {
   efforts: ["low", "medium", "high", "xhigh"],
   defaultEffort: "high",
 };
 
 const OPTIONAL_REASONING: ModelEffortSpec = {
-  efforts: ["none", "low", "medium", "high"],
-  defaultEffort: "high",
+  efforts: ["none", "low", "medium", "high", "xhigh"],
+  defaultEffort: "low",
 };
 
 export function modelEffortSpec(modelId: string): ModelEffortSpec | undefined {
@@ -30,7 +25,7 @@ export function modelEffortSpec(modelId: string): ModelEffortSpec | undefined {
   }
   if (id.includes("grok-4.7")) return FRONTIER_REASONING;
   if (id.includes("grok-4.6")) return FRONTIER_REASONING;
-  if (id.includes("grok-4.5")) return STANDARD_REASONING;
+  if (id.includes("grok-4.5")) return FRONTIER_REASONING;
   if (id.includes("grok-4.3")) return OPTIONAL_REASONING;
   return undefined;
 }

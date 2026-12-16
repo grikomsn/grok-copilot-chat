@@ -22,10 +22,9 @@ The bundled fallback list:
 | grok-4.6 | 500K | Yes | Yes |
 | grok-4.5 | 500K | Yes | Yes |
 | grok-4.3 | 1M | Yes | Yes |
-| grok-build-0.1 | 256K | Yes | Yes |
-| grok-4.20 | 1M | Yes | Yes |
-| grok-4.20-non-reasoning | 1M | Yes | Yes |
-| grok-4.20-multi-agent | 1M | Yes | Yes |
+| grok-4.20-0309-reasoning | 1M | Yes | Yes |
+| grok-4.20-0309-non-reasoning | 1M | Yes | Yes |
+| grok-4.20-multi-agent-0309 | 1M | Yes | Yes |
 
 Live catalog results remain authoritative when they differ from this list.
 Fallback entries also act as verified capability profiles, so a known model
