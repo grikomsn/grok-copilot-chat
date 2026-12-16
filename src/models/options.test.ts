@@ -13,12 +13,12 @@ test("exposes model-specific Grok reasoning levels", () => {
     defaultEffort: "high",
   });
   assert.deepEqual(modelEffortSpec("grok-4.5"), {
-    efforts: ["low", "medium", "high"],
+    efforts: ["low", "medium", "high", "xhigh"],
     defaultEffort: "high",
   });
   assert.deepEqual(modelEffortSpec("grok-4.3"), {
-    efforts: ["none", "low", "medium", "high"],
-    defaultEffort: "high",
+    efforts: ["none", "low", "medium", "high", "xhigh"],
+    defaultEffort: "low",
   });
   assert.deepEqual(modelEffortSpec("grok-4.20-multi-agent"), {
     efforts: ["low", "medium", "high", "xhigh"],
@@ -60,14 +60,14 @@ test("request selection overrides the workspace default", () => {
 });
 
 test("unsupported levels fall back to the model default", () => {
-  assert.equal(resolveReasoningEffort("grok-4.5", { reasoningEffort: "xhigh" }, "none"), "high");
+  assert.equal(resolveReasoningEffort("grok-4.5", { reasoningEffort: "xhigh" }, "none"), "xhigh");
   assert.equal(resolveReasoningEffort("grok-4.20-multi-agent", undefined, "xhigh"), "xhigh");
 });
 
 test("configuration schema exposes a native picker with the workspace default", () => {
-  assert.equal(buildModelConfigurationSchema("grok-4.3")?.properties.reasoningEffort.default, "high");
+  assert.equal(buildModelConfigurationSchema("grok-4.3")?.properties.reasoningEffort.default, "low");
   const schema = buildModelConfigurationSchema("grok-4.3", "medium");
-  assert.deepEqual(schema?.properties.reasoningEffort.enum, ["none", "low", "medium", "high"]);
+  assert.deepEqual(schema?.properties.reasoningEffort.enum, ["none", "low", "medium", "high", "xhigh"]);
   assert.equal(schema?.properties.reasoningEffort.default, "medium");
   assert.deepEqual(schema?.properties.webSearch.enum, ["off", "on"]);
   assert.equal(schema?.properties.webSearch.default, "off");
