@@ -213,10 +213,10 @@
     "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
-    "@changesets/cli": "3.0.3",
-    "@types/node": "24.19.2",
+    "@changesets/cli": "3.1.0",
+    "@types/node": "24.19.4",
     "@types/vscode": "^1.125.0",
-    "@vscode/vsce": "4.1.0",
+    "@vscode/vsce": "4.1.1",
     "typescript": "^6.0.3"
   },
   "overrides": {
