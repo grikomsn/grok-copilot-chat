@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/grikomsn/grok-copilot-chat/main/assets/cover.jpg" alt="Grok and GitHub Copilot" width="960">
+  <img src="https://raw.githubusercontent.com/copilot-chat-userland/grok/main/assets/cover.jpg" alt="Grok and GitHub Copilot" width="960">
 </p>
 
 <h1 align="center">Grok for GitHub Copilot Chat</h1>
@@ -9,8 +9,8 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.grok-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/v/grikomsn.grok-copilot-chat?style=flat-square&logo=visualstudiocode&label=Marketplace" alt="Visual Studio Marketplace version"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.grok-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/i/grikomsn.grok-copilot-chat?style=flat-square&label=Installs" alt="Visual Studio Marketplace installs"></a>
-  <a href="https://github.com/grikomsn/grok-copilot-chat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/grikomsn/grok-copilot-chat/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-  <a href="https://github.com/grikomsn/grok-copilot-chat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/grikomsn/grok-copilot-chat?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/copilot-chat-userland/grok/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/copilot-chat-userland/grok/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/copilot-chat-userland/grok/blob/main/LICENSE"><img src="https://img.shields.io/github/license/copilot-chat-userland/grok?style=flat-square" alt="MIT license"></a>
 </p>
 
 This native VS Code `LanguageModelChatProvider` authenticates with xAI, discovers available models, and streams responses through xAI's Grok inference service into Copilot Chat without a local proxy.
@@ -39,16 +39,16 @@ Context token counts are estimates. Tool-result text, tool arguments, thinking, 
 
 ## Documentation
 
-- [Setup, commands, settings, and troubleshooting](https://github.com/grikomsn/grok-copilot-chat/blob/main/docs/setup.md)
-- [Models and pricing](https://github.com/grikomsn/grok-copilot-chat/blob/main/docs/models.md)
-- [OAuth and security](https://github.com/grikomsn/grok-copilot-chat/blob/main/docs/security.md)
-- [Development and releases](https://github.com/grikomsn/grok-copilot-chat/blob/main/docs/development.md)
+- [Setup, commands, settings, and troubleshooting](https://github.com/copilot-chat-userland/grok/blob/main/docs/setup.md)
+- [Models and pricing](https://github.com/copilot-chat-userland/grok/blob/main/docs/models.md)
+- [OAuth and security](https://github.com/copilot-chat-userland/grok/blob/main/docs/security.md)
+- [Development and releases](https://github.com/copilot-chat-userland/grok/blob/main/docs/development.md)
 
 ## Related projects
 
-- [Codex Bridge for Copilot Chat](https://github.com/grikomsn/openai-oauth-copilot-chat)
-- [Ollama Cloud for GitHub Copilot Chat](https://github.com/grikomsn/ollama-cloud-copilot-chat)
-- [OpenCode for Copilot Chat](https://github.com/grikomsn/opencode-copilot-chat)
+- [Codex Bridge for Copilot Chat](https://github.com/copilot-chat-userland/codex-bridge)
+- [Ollama Cloud for GitHub Copilot Chat](https://github.com/copilot-chat-userland/ollama-cloud)
+- [OpenCode for Copilot Chat](https://github.com/copilot-chat-userland/opencode)
 - [Poolside for GitHub Copilot Chat](https://github.com/grikomsn/poolside-copilot-chat)
 
 Unofficial project; not affiliated with xAI, GitHub, or Microsoft. xAI account limits and charges still apply. Licensed under [MIT](LICENSE).
