@@ -41,51 +41,21 @@ missing, the extension falls back to the official rates captured in
 ## Context window size
 
 Each model entry exposes a Context Window control in the Copilot Chat model
-picker (`src/models/options.ts`). The options are Auto (the default), fixed
-64K, 128K, and 200K tiers that fit below the model's registered input limit
-(context minus the configured maximum output), and Maximum. Auto and Maximum
-keep the default behavior.
+picker (`src/models/options.ts`): Auto, fixed tiers below the model's input
+limit, and Maximum.
+[Context Window control](https://github.com/copilot-chat-userland/kit/blob/main/docs/context-window.md)
+describes the tiers, how older turns are trimmed, and how the context indicator
+reads the selection.
 
-A specific tier acts as a local upper limit: the selection is stored per model
-by VS Code, never exceeds the model's registered input limit, and when the
-converted request exceeds the selected tier the oldest conversation turns are
-trimmed before the request is built (`src/kit/history-trim.ts`), in both
-the Chat Completions and Responses dialects. The first turn, the current turn,
-and tool-call adjacency are always preserved, and models without a fitting
-tier keep their picker unchanged.
-
-### Context indicator compatibility
-
-Auto uses the model's registered input budget. The context indicator shows that
-input budget plus the response reserve; a numeric context tier replaces only
-the input budget. Auto is stored as `"auto"`, because VS Code interprets numeric
-zero as a zero-token input window. If an existing chat still shows only the
-output limit after upgrading, select Auto again in its Context Window control
-to replace a saved zero selection.
-
-Context Window uses the dedicated tokens group so it remains visible beside
-reasoning controls. VS Code renders only one enum property per group.
+The input limit is the model's context minus the configured maximum output.
+Trimming applies in both the Chat Completions and Responses dialects.
 
 ## Copilot SDK sessions
 
-The **Copilot** session runtime uses a separate model-discovery path from
-ordinary **Local** chat. Its BYOK bridge discovers effort options specifically
-from `configurationSchema.properties.reasoningEffort`. Keep that property
-separate from Context Window and other controls, with the model's supported
-values and a default from that list.
-
-In VS Code 1.141, the SDK picker further restricts efforts to `none`, `minimal`,
-`low`, `medium`, `high`, `xhigh`, `max`, and `ultra`. Each model exposes only the
-intersection with its own supported list. The extension continues translating
-selected efforts to the provider's native request fields.
+[Copilot SDK sessions](https://github.com/copilot-chat-userland/kit/blob/main/docs/copilot-sdk-sessions.md)
+discover reasoning efforts through a separate path from Local chat and accept a
+fixed set of effort names.
 
 The SDK picker exposes reasoning effort, including the supported Agent Effort
-levels for multi-agent models. Use Local chat for the extension's separate
-Web Search and Context Window controls; the SDK picker does not expose them.
-
-After installing an extension update, restart VS Code or reload every open
-window so the shared BYOK bridge receives fresh model metadata.
-
-References: [VS Code BYOK discovery](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostByokLmHandler.ts),
-[SDK Thinking Level filtering](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/platform/agentHost/node/copilot/copilotAgent.ts#L2757),
-and [accepted agent-host effort tiers](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/platform/agentHost/common/reasoningEffort.ts).
+levels for multi-agent models. Use Local chat for the extension's separate Web
+Search and Context Window controls; the SDK picker does not expose them.
