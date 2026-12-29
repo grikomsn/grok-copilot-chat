@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+### Patch Changes
+
+- 9ae78d0: Point repository, support, and documentation links at the new `copilot-chat-userland/grok` home. The Marketplace extension ID is unchanged.
+
 ## 1.3.0
 
 ### Minor Changes
