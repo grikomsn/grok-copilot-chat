@@ -5,7 +5,7 @@
 This is a small, strict-TypeScript VS Code extension that exposes xAI Grok as a native Copilot Chat language-model provider. It targets Node.js 22+ and VS Code 1.125+.
 
 - `src/extension.ts`: activation, dependency wiring, and persisted usage state
-- `src/kit/`: shared [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
+- `src/kit/`: shared [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
 - `src/commands/`: sign-in, management, diagnostics, connection, model, and usage commands
 - `src/provider.ts`: language-model provider facade, model discovery, request lifecycle, and usage capture
 - `src/provider/`: message conversion and VS Code response projection

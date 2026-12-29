@@ -9,12 +9,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/grikomsn/grok-copilot-chat.git"
+    "url": "https://github.com/copilot-chat-userland/grok.git"
   },
   "bugs": {
-    "url": "https://github.com/grikomsn/grok-copilot-chat/issues"
+    "url": "https://github.com/copilot-chat-userland/grok/issues"
   },
-  "homepage": "https://github.com/grikomsn/grok-copilot-chat#readme",
+  "homepage": "https://github.com/copilot-chat-userland/grok#readme",
   "engines": {
     "vscode": "^1.125.0"
   },
