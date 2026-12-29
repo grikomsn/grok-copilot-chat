@@ -33,8 +33,6 @@ This native VS Code `LanguageModelChatProvider` authenticates with xAI, discover
 3. Repeat those steps for another xAI account, then enable the Grok models you want in Copilot Chat.
 4. To pin a repository to one of those accounts, run **Grok: Bind Account to This Workspace**, or set `"grokCopilot.profile": "work"` in `.vscode/settings.json`.
 
-Composer controls override workspace defaults; reasoning defaults to High when supported and Web Search remains off until enabled. Click the Grok status-bar item to inspect locally tracked spend and tokens, transient API capacity, and any subscription snapshot exposed by the account.
-
 Context token counts are estimates. Tool-result text, tool arguments, thinking, and image inputs are included in context budgeting. If the service rejects a full context window, run `/compact` in Copilot Chat, reduce attachments or tool output, or start a new chat.
 
 ## Documentation
